@@ -1,0 +1,1549 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "InvalidInitialization",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "NotInitializing",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "OwnableInvalidOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "OwnableUnauthorizedAccount",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "redeemer",
+						"type": "address"
+					}
+				],
+				"name": "Banned",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "guardian",
+						"type": "address"
+					}
+				],
+				"name": "GuardianAdded",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "guardian",
+						"type": "address"
+					}
+				],
+				"name": "GuardianRemoved",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "version",
+						"type": "uint64"
+					}
+				],
+				"name": "Initialized",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "redemptionKey",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "guardian",
+						"type": "address"
+					}
+				],
+				"name": "ObjectionRaised",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "redeemer",
+						"type": "address"
+					}
+				],
+				"name": "Unbanned",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "redemptionKey",
+						"type": "uint256"
+					}
+				],
+				"name": "VetoFinalized",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "redemptionKey",
+						"type": "uint256"
+					}
+				],
+				"name": "VetoPeriodCheckOmitted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "redemptionKey",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "redeemer",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "amount",
+						"type": "uint64"
+					}
+				],
+				"name": "VetoedFundsWithdrawn",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "disabledAt",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "executor",
+						"type": "address"
+					}
+				],
+				"name": "WatchtowerDisabled",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "enabledAt",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "manager",
+						"type": "address"
+					}
+				],
+				"name": "WatchtowerEnabled",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "watchtowerLifetime",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "vetoPenaltyFeeDivisor",
+						"type": "uint64"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "vetoFreezePeriod",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "defaultDelay",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "levelOneDelay",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "levelTwoDelay",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "waivedAmountLimit",
+						"type": "uint64"
+					}
+				],
+				"name": "WatchtowerParametersUpdated",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "REQUIRED_OBJECTIONS_COUNT",
+				"outputs": [
+					{
+						"internalType": "uint8",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "guardian",
+						"type": "address"
+					}
+				],
+				"name": "addGuardian",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "bank",
+				"outputs": [
+					{
+						"internalType": "contract Bank",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "bridge",
+				"outputs": [
+					{
+						"internalType": "contract Bridge",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "defaultDelay",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "disableWatchtower",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_manager",
+						"type": "address"
+					},
+					{
+						"internalType": "address[]",
+						"name": "_guardians",
+						"type": "address[]"
+					}
+				],
+				"name": "enableWatchtower",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "redemptionKey",
+						"type": "uint256"
+					}
+				],
+				"name": "getRedemptionDelay",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "contract Bridge",
+						"name": "_bridge",
+						"type": "address"
+					}
+				],
+				"name": "initialize",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "isBanned",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "isGuardian",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes20",
+						"name": "walletPubKeyHash",
+						"type": "bytes20"
+					},
+					{
+						"internalType": "bytes",
+						"name": "redeemerOutputScript",
+						"type": "bytes"
+					},
+					{
+						"internalType": "address",
+						"name": "balanceOwner",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "redeemer",
+						"type": "address"
+					}
+				],
+				"name": "isSafeRedemption",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "levelOneDelay",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "levelTwoDelay",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "manager",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "objections",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes20",
+						"name": "walletPubKeyHash",
+						"type": "bytes20"
+					},
+					{
+						"internalType": "bytes",
+						"name": "redeemerOutputScript",
+						"type": "bytes"
+					}
+				],
+				"name": "raiseObjection",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "guardian",
+						"type": "address"
+					}
+				],
+				"name": "removeGuardian",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "redeemer",
+						"type": "address"
+					}
+				],
+				"name": "unban",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint32",
+						"name": "_watchtowerLifetime",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint64",
+						"name": "_vetoPenaltyFeeDivisor",
+						"type": "uint64"
+					},
+					{
+						"internalType": "uint32",
+						"name": "_vetoFreezePeriod",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint32",
+						"name": "_defaultDelay",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint32",
+						"name": "_levelOneDelay",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint32",
+						"name": "_levelTwoDelay",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint64",
+						"name": "_waivedAmountLimit",
+						"type": "uint64"
+					}
+				],
+				"name": "updateWatchtowerParameters",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "vetoFreezePeriod",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "vetoPenaltyFeeDivisor",
+				"outputs": [
+					{
+						"internalType": "uint64",
+						"name": "",
+						"type": "uint64"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "vetoProposals",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "redeemer",
+						"type": "address"
+					},
+					{
+						"internalType": "uint64",
+						"name": "withdrawableAmount",
+						"type": "uint64"
+					},
+					{
+						"internalType": "uint32",
+						"name": "finalizedAt",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint8",
+						"name": "objectionsCount",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "waivedAmountLimit",
+				"outputs": [
+					{
+						"internalType": "uint64",
+						"name": "",
+						"type": "uint64"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "watchtowerDisabledAt",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "watchtowerEnabledAt",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "watchtowerLifetime",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "redemptionKey",
+						"type": "uint256"
+					}
+				],
+				"name": "withdrawVetoedFunds",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"errors": {
+				"InvalidInitialization()": [
+					{
+						"details": "The contract is already initialized."
+					}
+				],
+				"NotInitializing()": [
+					{
+						"details": "The contract is not initializing."
+					}
+				],
+				"OwnableInvalidOwner(address)": [
+					{
+						"details": "The owner is not a valid owner account. (eg. `address(0)`)"
+					}
+				],
+				"OwnableUnauthorizedAccount(address)": [
+					{
+						"details": "The caller account is not authorized to perform an operation."
+					}
+				]
+			},
+			"kind": "dev",
+			"methods": {
+				"addGuardian(address)": {
+					"details": "Requirements:      - The caller must be the watchtower manager,      - The guardian must not already exist.",
+					"params": {
+						"guardian": "Address of the guardian to add."
+					}
+				},
+				"constructor": {
+					"custom:oz-upgrades-unsafe-allow": "constructor"
+				},
+				"disableWatchtower()": {
+					"details": "Requirements:      - Watchtower must be enabled,      - Watchtower must not be disabled already,      - Watchtower lifetime must have expired."
+				},
+				"enableWatchtower(address,address[])": {
+					"details": "Requirements:      - The caller must be the owner,      - Watchtower must not be enabled already,      - Manager address must not be zero.",
+					"params": {
+						"_guardians": "List of initial guardian addresses.",
+						"_manager": "Address of the watchtower manager."
+					}
+				},
+				"getRedemptionDelay(uint256)": {
+					"details": "If the watchtower has been disabled, the delay is always zero,      for any redemption request.",
+					"params": {
+						"redemptionKey": "Redemption key built as        `keccak256(keccak256(redeemerOutputScript) | walletPubKeyHash)`."
+					},
+					"returns": {
+						"_0": "Redemption delay."
+					}
+				},
+				"isSafeRedemption(bytes20,bytes,address,address)": {
+					"params": {
+						"balanceOwner": "The address of the Bank balance owner whose balance        is getting redeemed.",
+						"redeemer": "The address that requested the redemption.",
+						"redeemerOutputScript": "The redeemer's length-prefixed output        script (P2PKH, P2WPKH, P2SH or P2WSH) that is meant to        receive the redeemed amount.",
+						"walletPubKeyHash": "20-byte public key hash of the wallet that        is meant to handle the redemption request."
+					},
+					"returns": {
+						"_0": "True if the redemption request is safe, false otherwise.         The redemption is considered safe when:         - The balance owner is not banned,         - The redeemer is not banned,         - There are no objections against past redemptions from the           given wallet to the given redeemer output script."
+					}
+				},
+				"owner()": {
+					"details": "Returns the address of the current owner."
+				},
+				"raiseObjection(bytes20,bytes)": {
+					"details": "Requirements:      - The caller must be a redemption guardian,      - The redemption request must not have been vetoed already,      - The guardian must not have already objected to the redemption request,      - The redemption request must exist (i.e. must be pending),      - The redemption request must be within the optimistic redemption        delay period. The only exception is when the redemption request        was created before the optimistic redemption mechanism        initialization timestamp. In this case, the redemption request        can be objected to without any time restrictions.",
+					"params": {
+						"redeemerOutputScript": "The redeemer's length-prefixed output        script (P2PKH, P2WPKH, P2SH or P2WSH).",
+						"walletPubKeyHash": "20-byte public key hash of the wallet."
+					}
+				},
+				"removeGuardian(address)": {
+					"details": "Requirements:      - The caller must be the owner,      - The guardian must exist.",
+					"params": {
+						"guardian": "Address of the guardian to remove."
+					}
+				},
+				"renounceOwnership()": {
+					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+				},
+				"transferOwnership(address)": {
+					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				},
+				"unban(address)": {
+					"details": "Requirements:      - The caller must be the watchtower manager,      - The redeemer must be banned.",
+					"params": {
+						"redeemer": "Address of the redeemer to unban."
+					}
+				},
+				"updateWatchtowerParameters(uint32,uint64,uint32,uint32,uint32,uint32,uint64)": {
+					"details": "Requirements:      - The caller must be the watchtower manager,      - The new watchtower lifetime must not be lesser than the current one,      - The new redemption veto penalty fee divisor must be in range [0%, 5%],      - The new redemption level-two delay must not be lesser than level-one delay,      - The new redemption level-one delay must not be lesser than default delay.",
+					"params": {
+						"_defaultDelay": "Default delay applied to each redemption request.",
+						"_levelOneDelay": "Delay applied to redemption requests a single guardian        raised an objection to.",
+						"_levelTwoDelay": "Delay applied to redemption requests two guardians        raised an objection to.",
+						"_vetoFreezePeriod": "Time of the redemption veto freeze period.",
+						"_vetoPenaltyFeeDivisor": "Divisor used to compute the redemption veto        penalty fee deducted upon veto finalization.",
+						"_waivedAmountLimit": "Limit of the redemption amount that can be        waived from the redemption veto mechanism.",
+						"_watchtowerLifetime": "Duration of the watchtower lifetime in seconds."
+					}
+				},
+				"withdrawVetoedFunds(uint256)": {
+					"details": "Requirements:      - The veto must be finalized,      - The caller must be the redeemer of the vetoed redemption request,      - The freeze period must have expired,      - There must be funds to withdraw.",
+					"params": {
+						"redemptionKey": "Redemption key built as        `keccak256(keccak256(redeemerOutputScript) | walletPubKeyHash)`."
+					}
+				}
+			},
+			"title": "Redemption watchtower",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"REQUIRED_OBJECTIONS_COUNT()": {
+					"notice": "Number of guardian objections required to veto a redemption request."
+				},
+				"addGuardian(address)": {
+					"notice": "Adds a redemption guardian"
+				},
+				"bank()": {
+					"notice": "The Bank contract."
+				},
+				"bridge()": {
+					"notice": "The Bridge contract."
+				},
+				"defaultDelay()": {
+					"notice": "Default delay applied to each redemption request. It is the time         during which redemption guardians can raise the first objection.         Wallets are not allowed to finalize the redemption request before         the delay is over. The delay is counted from the moment when the         redemption request was created. Value in seconds."
+				},
+				"disableWatchtower()": {
+					"notice": "Disables the redemption watchtower and veto mechanism.         Can be called by anyone."
+				},
+				"enableWatchtower(address,address[])": {
+					"notice": "Enables the redemption watchtower and veto mechanism."
+				},
+				"getRedemptionDelay(uint256)": {
+					"notice": "Returns the applicable redemption delay for a redemption         request identified by the given redemption key."
+				},
+				"isBanned(address)": {
+					"notice": "Set of banned redeemer addresses. Banned redeemers cannot         request redemptions. A redeemer is banned if one of their         redemption requests is vetoed due to an enough number of         guardian objections."
+				},
+				"isGuardian(address)": {
+					"notice": "Set of redemption guardians."
+				},
+				"isSafeRedemption(bytes20,bytes,address,address)": {
+					"notice": "Determines whether a redemption request is considered safe."
+				},
+				"levelOneDelay()": {
+					"notice": "Delay applied to redemption requests a single guardian raised an         objection to. It is the time during which the remaining guardians         can raise their objections. Wallets are not allowed to finalize the         redemption request before the delay is over. The delay is counted         from the moment when the redemption request was created.         Value in seconds."
+				},
+				"levelTwoDelay()": {
+					"notice": "Delay applied to redemption requests two guardians raised an         objection to. It is the time during which the last guardian         can raise its objection. Wallets are not allowed to finalize the         redemption request before the delay is over. The delay is counted         from the moment when the redemption request was created.         Value in seconds."
+				},
+				"manager()": {
+					"notice": "Address of the manager responsible for parameters management."
+				},
+				"objections(uint256)": {
+					"notice": "Set of individual guardian objections indexed by the objection         key built as `keccak256(redemptionKey | guardian)`.         The `redemptionKey` is the redemption key built in the same way         as in the `vetoProposals` mapping. The `guardian` is the         address of the  guardian who raised the objection."
+				},
+				"raiseObjection(bytes20,bytes)": {
+					"notice": "Raises an objection to a redemption request identified by the         key built as `keccak256(keccak256(redeemerOutputScript) | walletPubKeyHash)`.         Each redemption has a default delay period during which         the wallet is not allowed to process it and the guardians         can raise objections to. Each objection extends the delay         period by a certain amount of time. The third objection         vetoes the redemption request. This causes the redemption         request to be rejected and the redeemer to be penalized.         Specific consequences of a veto are as follows:         - The redemption amount is frozen for a certain period of time,         - Once the freeze period expires, the redeemer can claim the           frozen amount minus a penalty fee,         - The penalty fee is burned,         - The redeemer is banned from making future redemption requests."
+				},
+				"removeGuardian(address)": {
+					"notice": "Removes a redemption guardian"
+				},
+				"unban(address)": {
+					"notice": "Unbans a redeemer."
+				},
+				"updateWatchtowerParameters(uint32,uint64,uint32,uint32,uint32,uint32,uint64)": {
+					"notice": "Updates the watchtower parameters."
+				},
+				"vetoFreezePeriod()": {
+					"notice": "Time of the redemption veto freeze period. It is the time after         which the redeemer can claim the amount of the vetoed redemption         request. The freeze period is counted from the moment when the         veto request was finalized (i.e. moment of the last guardian         objection that caused finalization). Value in seconds."
+				},
+				"vetoPenaltyFeeDivisor()": {
+					"notice": "Divisor used to compute the redemption veto penalty fee deducted         upon veto finalization. This fee diminishes the amount that the         redeemer can claim after the freeze period and is computed as follows:         `penaltyFee = requestedAmount / redemptionVetoPenaltyFeeDivisor`         For example, if the penalty fee needs to be 2% of each vetoed         redemption request, the `redemptionVetoPenaltyFeeDivisor` should         be set to `50` because `1/50 = 0.02 = 2%`."
+				},
+				"vetoProposals(uint256)": {
+					"notice": "Set of veto proposals indexed by the redemption key built as         `keccak256(keccak256(redeemerOutputScript) | walletPubKeyHash)`.         The `walletPubKeyHash` is the 20-byte wallet's public key hash         (computed using Bitcoin HASH160 over the compressed ECDSA         public key) and `redeemerOutputScript` is the Bitcoin script         (P2PKH, P2WPKH, P2SH or P2WSH) that is involved in the         redemption request."
+				},
+				"waivedAmountLimit()": {
+					"notice": "Limit of the redemption amount that can be waived from the         redemption veto mechanism. Redemption requests with the requested         amount lesser than this limit can be processed immediately and         cannot be subject of guardian objections. Value in satoshis."
+				},
+				"watchtowerDisabledAt()": {
+					"notice": "UNIX timestamp the redemption watchtower (and veto mechanism)         was permanently disabled at."
+				},
+				"watchtowerEnabledAt()": {
+					"notice": "UNIX timestamp the redemption watchtower (and veto mechanism)         was enabled at."
+				},
+				"watchtowerLifetime()": {
+					"notice": "Duration of the watchtower lifetime in seconds. Once this         period elapses (since the `watchtowerEnabledAt` timestamp),         the watchtower can be permanently disabled by anyone."
+				},
+				"withdrawVetoedFunds(uint256)": {
+					"notice": "Withdraws funds from a vetoed redemption request, identified         by the given redemption key."
+				}
+			},
+			"notice": "This contract encapsulates the logic behind the redemption veto         mechanism of the Bridge. The redemption veto mechanism is a safeguard         in the event of malicious redemption requests such as those sourced         from a Bridge hack. The mechanism involves a permissioned set of         Guardians that can object to a redemption request. If a redemption         is objected to by a redemption guardian, it is delayed. Two         subsequent objections from redemption guardians results in a veto         of the redemption request. A veto returns redeemed amount to the         requester while inflicting a freeze and financial penalty on the         amount. The goal of this penalty is to introduce a cost that guards         against repeated malicious redemption requests.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"bridge/RedemtionWatchtower.sol": "RedemptionWatchtower"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol": {
+			"keccak256": "0xb96dc79b65b7c37937919dcdb356a969ce0aa2e8338322bf4dc027a3c9c9a7eb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f8613145881436fc0480fff22da4868d611e2b0c0c3da083334eb4362ce1945a",
+				"dweb:/ipfs/QmPqpP3YeRbBdTJRe6Gv2eGsUaANf4J6RwTNRW36iYahfV"
+			]
+		},
+		"@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol": {
+			"keccak256": "0x2bc0007987c229ae7624eb29be6a9b84f6a6a5872f76248b15208b131ea41c4e",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2b2835c737d073ef8b82a4cc246495a9740f43e7ff2cf130906b2449ff9bfb91",
+				"dweb:/ipfs/QmSCWfNoSvvTN57ic7o1RW6NqSxxGAqbBTnLKc7QHe27qB"
+			]
+		},
+		"@openzeppelin/contracts-upgradeable/utils/math/SignedMathUpgradeable.sol": {
+			"keccak256": "0x88f6b7bba3ee33eeb741f9a0f5bc98b6e6e352d0fe4905377bb328590f84095a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://88ace2d60f265752f18903d839910be4e4e104340b2957678585b812447825d4",
+				"dweb:/ipfs/QmXFkNxMc3AAGzhs2wUEZyErWQjsvoTGyYjuU5oZkFki5Z"
+			]
+		},
+		"access/Ownable.sol": {
+			"keccak256": "0xe4933385dc46c5963634332d92a99387d653af1930cd02d76bb4ec6005f15856",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c21010d4bc3e2e24b66a6ff4d4eb6fec16b4f2432649cc03a4eb6961b06d7b0d",
+				"dweb:/ipfs/QmZ8f7t3Z8cPUkRhhioyyTfeWawpGeozLGyKK7q1tenk4e"
+			]
+		},
+		"access/OwnableUpgradeable.sol": {
+			"keccak256": "0xdd0353b87f824c23e920fb8145422d11f2edd1c33aafaf8c808aaced5b352f19",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://45174eaaec8f2e69484e4db5e9431fda959efcce806850db2fc2df846eb98873",
+				"dweb:/ipfs/QmZdSuLxtKkYtjQaq6jb2VC7bqAZGrkwjvNEX89gpqVQWc"
+			]
+		},
+		"bank/Bank.sol": {
+			"keccak256": "0x0a71a62eed5ebc2683eb6e473300666e64109b7dab4424b947aaffa70ca2c4c8",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://74b232245540b90f322307ad6d6de6fbdc56da2b1a705ab471b54030522966a4",
+				"dweb:/ipfs/QmccYrPJonVS1uvbkdj9e4det5jKekxFDZ4RPDDJWzGFsu"
+			]
+		},
+		"bank/IReceiveBalanceApproval.sol": {
+			"keccak256": "0xd20ada775eb8e3921762bd30a46805c26a4146939b616f15c5150b9dbb11d3f6",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://3e43d2a9343c4f693f35f2524a641e6089d0cd2fdd291596892121403ec3ac01",
+				"dweb:/ipfs/QmboYfXXCexGzs2utTfQR4T5m1DYqPC81SZggZiGLMEkw8"
+			]
+		},
+		"bridge/BitcoinTx.sol": {
+			"keccak256": "0x9e7a471a62608ecac163a6acd5b75884a9917b41ba5769a1f043c40e6646f1ab",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://03f40893d91b7e09fe226b3ff41fdaadfffa09f638a9ce16c7d017ac0a82a187",
+				"dweb:/ipfs/QmcgXu23UZ6W7wxXPC7PbV85LysTqYDJLamfbvDxoH2wDs"
+			]
+		},
+		"bridge/Bridge.sol": {
+			"keccak256": "0x32326446d49aee4cd04533fd4277ce739b61e5193e3f856f3442edfb81ddd4fc",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://102698dcdc6c892507d8b55f39cf286bc9131d61089cd788a7b6d6a8e4974bc9",
+				"dweb:/ipfs/QmNaM2mevGNqgWZS5qCtuuqZA5NGbJW1pPo8bYqwqvKPdA"
+			]
+		},
+		"bridge/BridgeState.sol": {
+			"keccak256": "0x9cfc6ed842da0ab5c8e0154d6ecdd4444e6514b1c33a5dfd058bd2ee1f198b01",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://9809c2fa1e2de528eec7a33547c5397a776c2d66e86c9c11a92d7e88fabc5bc1",
+				"dweb:/ipfs/QmZLyW43Ykpoj4qA8Mr56xowN9jDXTee1t1EdNiY47PXQd"
+			]
+		},
+		"bridge/Deposit.sol": {
+			"keccak256": "0x4e90fa6bc4c22138a24959b8c63518b1cf5d1980c59ebb2e6f0cfbc2bf27e274",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://37af39becab0d6d58ee9e02d11d59b54711839f5ba380be5204cb83e0bac83e3",
+				"dweb:/ipfs/QmTpM8yZPAUhpGXjauL3XKb5BEcgSSKCmnTXtug9hBrkAX"
+			]
+		},
+		"bridge/DepositSweep.sol": {
+			"keccak256": "0xd037d5eb3a020784f3363fd25762ff75e0144c1f5d0e705b847b977f0e3c93bc",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://5fd1aad71e6fda5de9460b83bdcaa463d4178dfc05a3d6b1523b649f7a66b729",
+				"dweb:/ipfs/QmV2SwcEnGn154fcQSRefj6USTAEmkFWiYQsG6oHrCzV76"
+			]
+		},
+		"bridge/EcdsaLib.sol": {
+			"keccak256": "0x9adb240929215f4835378713267d70ef4c436b21da6d5db04cd97c7ede537ff0",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://85561fd1dd87b323b938b5cb05da9b6b04b78a6a64c5eac9cf64c0dbdae570a3",
+				"dweb:/ipfs/QmUT9BVjjur5PjUEYR9Pt3MXZpgmVKaKuweb7WprrxgtPK"
+			]
+		},
+		"bridge/Fraud.sol": {
+			"keccak256": "0x16f160eaeee3f457e008170cf5a281e5c936d50de16e9b4de90ec338a508b9c4",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://6e230152da69db4da9a62ffe85dad3d177c9d17937abebe940f0192252fa562b",
+				"dweb:/ipfs/QmeBtfTbtoHtADty5oJujF5M9NRGQAQ1hANx6wXXMVn1ri"
+			]
+		},
+		"bridge/Heartbeat.sol": {
+			"keccak256": "0xa3ad0d17070ba5cbe5ba286c662852db469ea3637cd406f65adf89ade88a5e70",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://948b69c1a0c255131ed51cb234c53a5622966ce6823a85cc3d7f006fd09a36bf",
+				"dweb:/ipfs/QmZvcJnMb5YT4ndnRGeGreikdNv3kUN3ChZnKevEHmSfVH"
+			]
+		},
+		"bridge/IRelay.sol": {
+			"keccak256": "0xd8f5e6002b0ea87cc4b516c30d7137cbc6aea419527366233b780ab4e33185bd",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://083b6fda3e3523b47d620b07ddda9de06dc3924a94d37aefaf8f9f9ef96ec559",
+				"dweb:/ipfs/QmeadQoDJKd2gbXVGYvkJHaRNp1F6qif1s6zeVpZBrtpmi"
+			]
+		},
+		"bridge/MovingFunds.sol": {
+			"keccak256": "0x2c6c41f6f6d60c5071494bcec57833fca0382d01f37c6a29c2d6777b6b0c0145",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://113947462fc48940169b597d35bac4c16b9c17783ef244402e0455136368c553",
+				"dweb:/ipfs/Qme45W7iEv6bx1RoBKu1VfvxDr9163WtCyoTaByRSyXxEV"
+			]
+		},
+		"bridge/RebateStaking.sol": {
+			"keccak256": "0x2d1f12f3482eea07307535229dc94a3c88286c512e9ec885863a84a3850fd91f",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://b52fe7611c89720592aad9ed6e8cf98123bd8cd710ddb29a5196fc9399e1face",
+				"dweb:/ipfs/Qmepotx9dM3AhmjQHZTjFFKFW4aTSms3aU1XPWLN9H39NB"
+			]
+		},
+		"bridge/Redemption.sol": {
+			"keccak256": "0xcb692a510fbd985bc4adfc5f87000cdb5f789e3f570861802799273ef89e6168",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://94da8134466f61de298a9ea76a85d8c5fcb026bd704e81f5b4793aba7d4e5928",
+				"dweb:/ipfs/QmXTJowKCmjkm4Fqyyz9bkVWY4UNEx6ZxL9Pkgjx54jDbz"
+			]
+		},
+		"bridge/RedemtionWatchtower.sol": {
+			"keccak256": "0x8ba9889e2ed2726abb0b24efa77130192125e579782ac335a1a365a0bb175b6a",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://95e76efcdf185ca2253f4b6e4c43dcaf30d33ed0b5362e6f3f2a19895d7a5719",
+				"dweb:/ipfs/QmfLRV8zFAimRkbe611pdUSZgD7V1gMCv2ZHbiUfhPXZpv"
+			]
+		},
+		"bridge/Wallets.sol": {
+			"keccak256": "0x19dfbc54e4b1c0c0c966b4c7a33b202ac5ea02ac60aa03b8292d1f745694bcbb",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://376a020224df08831ae0ab7d2032eeb21d1378d2cb18851b49c1734737f675cb",
+				"dweb:/ipfs/QmYHi79SY467TvUynAN2rHYwcqpBuMhmwEXe3VWJv24mEa"
+			]
+		},
+		"keep-network/bitcoin-spv-sol/BTCUtils.sol": {
+			"keccak256": "0xf598b1d6374efa93d7fbe29936abe3c79829417dca5f4680a0910c2f6bd2a3e0",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://14cb8b8f0bc4e36f6a784a4e4430cb448554dc653afb612c06690863dee13c25",
+				"dweb:/ipfs/QmfEVPJnmE6F9Trh9Ym1CWFeyupQJLJB9kHPPkxPSh8csR"
+			]
+		},
+		"keep-network/bitcoin-spv-sol/BytesLib.sol": {
+			"keccak256": "0x6eef55c4645e03515dca8bcc6c4ddda1e5dc7b957b09ea2ac46415c22f183468",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://6a769a64680a7bcc0792b3335250a4f634a7f9f69a51cf7f6bb73408c8d79d72",
+				"dweb:/ipfs/QmdHGw1pMgd1vFrHM8z79GYYJsx8a9nrUGhqJXZvAGD8sz"
+			]
+		},
+		"keep-network/bitcoin-spv-sol/CheckBitcoinSigs.sol": {
+			"keccak256": "0xe9ba1eb27abc62063c1e2d819eea8712730441280efc66309974b60a43b0c7f1",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://4aea57849fe8b4cc7035d5123ebf1a665e7cdaf06947e171107f6f1eab979497",
+				"dweb:/ipfs/QmShdnxBjJvMWgubyM5x8uVpXXJhNJsYsLwJFdChAs6XQa"
+			]
+		},
+		"keep-network/bitcoin-spv-sol/SafeMath.sol": {
+			"keccak256": "0x60fe38253903e1abef501e3f4a30152ee45019a5e349235ae5b9c5f14a500d6c",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://4cb6fb85b7030e21b4b98432ba21cdcf0f55d7b899f2ddf6bd1efc6b3858dec1",
+				"dweb:/ipfs/QmU2s2totn72RDVnj2mCN9WxCBaPNKx1y2mbdzzyPihkA6"
+			]
+		},
+		"keep-network/bitcoin-spv-sol/ValidateSPV.sol": {
+			"keccak256": "0xedc032e368963b35c8ef1029501f7c1cd404bca39580dafff9f14fe17668687e",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://989c5e2bec283ca7bf44c721db995295771c872eda0530c0ca144f0e64560571",
+				"dweb:/ipfs/QmQDxCrTZrJeNzJCxqyye5h11AGb4L79AKLidqZY67jiU6"
+			]
+		},
+		"keep-network/ecdsa/EcdsaDkg.sol": {
+			"keccak256": "0x7f4746ff868dd8f96c99e34ba3591675a6758ff47b1fc974d21591e9e39a5ba9",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://85726def2fb478b7d6cf9280e2cc872aaa969a9172797e6a2352184d95cc8b88",
+				"dweb:/ipfs/QmNNWqhcZGdYhAV9LiHvgGajY36jQNQVSiDfRStR4FQNtS"
+			]
+		},
+		"keep-network/ecdsa/EcdsaDkgValidator.sol": {
+			"keccak256": "0x69056bc9be881d86b24c96a97b4784663d240c0507efa220e5235b6fe2d35026",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://6ae2038a943fd5d8c0545f1501fc528c04bc0e11d4f450f0933f89a1ef90de9f",
+				"dweb:/ipfs/QmWgJW6u1trXawYn6w5u7gQtoLKQcKuTD15pZ39DdL646v"
+			]
+		},
+		"keep-network/ecdsa/api/IWalletOwner.sol": {
+			"keccak256": "0x2fa07807057137ad8bc85b88a165af549afb6098ad81e035ceca90d8f331b231",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://938d95ca78e13b5becb55de0b14f911ee5ca5cc56e755f00fd92fd341066c66b",
+				"dweb:/ipfs/QmYNFFw7jymDHJfj7kJt7niry7k4RjBcQnoMkVdhEQf3Mg"
+			]
+		},
+		"keep-network/ecdsa/api/IWalletRegistry.sol": {
+			"keccak256": "0x693973205f8be517013a5e53aa179ab3e7eeb7dc49584b344961aa2a1962feab",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://415949f8b953e9878c7cc31ac7837809231844db37a28a1f0eb5d95e12f13164",
+				"dweb:/ipfs/QmS4ViVsDZLB3DGuAv1LdXDEdcS6c1yofsv22phxosfKwW"
+			]
+		},
+		"keep-network/random-beacon/BeaconDkgValidator.sol": {
+			"keccak256": "0x482818d85d5ce3a7bfb0d9aab75ea5a395fd9ab175f5af515a57eaf45d3c8651",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://0767dcbba1867340788072756d7a9299a7caf70834f20a133a43285ba2b71454",
+				"dweb:/ipfs/Qmdps23Lsm2Pq4BJDLf9rQkEspx9Nv4DAhLqCBjPL5KHkQ"
+			]
+		},
+		"keep-network/random-beacon/Governable.sol": {
+			"keccak256": "0x478c72cb959ab3ca729af2e8004a5f8815ac68e47632a9bc8e94bcb1acb244ae",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://94489629037f36ee5fdbe4b311219213fde5144d758fcedf6779f5c3d8ce426e",
+				"dweb:/ipfs/QmatUZUM9emT8G9GZ8hgByHnY2Ty2HfneuBDoMyJ9mY1WR"
+			]
+		},
+		"keep-network/random-beacon/ReimbursementPool.sol": {
+			"keccak256": "0x8a515aa24ea5c8224644cf02044445b9b1f1c5f6c70850c04a4e2c44f49c61f3",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://375b9285b5d61e7748c9b807b82dd48b3a7cef8ba8c864dbdb71799b2ca61f5a",
+				"dweb:/ipfs/QmXs4yzyTNPWzZATN3NMNf1LHjWhz2UQtUwUrr1hh912CX"
+			]
+		},
+		"keep-network/random-beacon/libraries/BeaconDkg.sol": {
+			"keccak256": "0x82c2b1c808949d6d20085bc3bf27d4dc8d0a85ed90a98dbd32540c3e79b83b79",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://2a3f38b3ee3b06b89e0fc52fe008b5fe77b050a674a6f6c75990c827208cbadb",
+				"dweb:/ipfs/QmUbWWyDW7rxEWd6cfUFQPLiWnErnsVoGYokLuzgsXuyJd"
+			]
+		},
+		"keep-network/random-beacon/libraries/BytesLib.sol": {
+			"keccak256": "0x5149778af16ce796edf717f7f8a854276b87b8cd0340ef7fec511c12b5cbdf15",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5942a96eb6bba2289b29f5bfb76389720fead46ba8ce664b51b2fbb0a5c7369c",
+				"dweb:/ipfs/QmTKHNm1VFrWWcycxLwNqgj9KJM1u4s7x3RGGoSNYK3TeG"
+			]
+		},
+		"keep-network/sortition-pools/Branch.sol": {
+			"keccak256": "0xe95017dad57a860e9a4a8d6197387713c99039e82a030a852cf9377545464cb1",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://6a7062e336ff7dbe11bab137a36a2f13e059136f0f47d437fdcbada75629b778",
+				"dweb:/ipfs/QmcugYG9Gnfxp586XEMBhJMiZWS58uHd83uEL4aMajnKGu"
+			]
+		},
+		"keep-network/sortition-pools/Chaosnet.sol": {
+			"keccak256": "0x1fc21c1264234fd1fd3f3441301a95bedd8f22e5ef4f1451378f9722e4dd8b02",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://891fb4e0695940aeec0a05315f221ab743c35ae99ee24250884822d418683072",
+				"dweb:/ipfs/QmVdeNzyfnZQRhKBdCx4t6rViv1fZJ4u5TVtaQsoVoxFhP"
+			]
+		},
+		"keep-network/sortition-pools/Constants.sol": {
+			"keccak256": "0x5330c9fbbdc10f733323747785fc3f3fbdf498e99b0b97b23bad0bbf2c2687f1",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://cb87d86740f00b99a8256f5a0cd32bdc45e3d38f8c4bce4c1932ad0381ce54ba",
+				"dweb:/ipfs/QmYB9fxqyeEMyvXEn8obse3YpCAu5KLzPpYWdrYf28F4YZ"
+			]
+		},
+		"keep-network/sortition-pools/Leaf.sol": {
+			"keccak256": "0x2c07e79356f4579d9946e53fa2f3ff175b515d584e2bfa9e6d481f64f7fee5dd",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://f1f9d8487f2ce5992a8f1d9612503a6ddd688950e90a944b739fc1e122f6f42e",
+				"dweb:/ipfs/QmbZ23gvu8hSSpeBwnBHy3yAHGmNk7U1SWLdSPhmGNVpRX"
+			]
+		},
+		"keep-network/sortition-pools/Position.sol": {
+			"keccak256": "0xe47022895c49c0e80142abf2ea8df16217ab78ae330c174445126d93f948183f",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://b0b989296ed9cab688e104661493646a57836e07de0ba3fc9505e2b8eb61078c",
+				"dweb:/ipfs/QmbxUJhmsisJD2fU2YhxdiZiD8fpQZmGoYkidC9jFmdUqq"
+			]
+		},
+		"keep-network/sortition-pools/RNG.sol": {
+			"keccak256": "0x7146ad6929fd46166ab2ee64b859f417f0780334edb37485085fe30ba5b98a61",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://1978324dc25282b699089e30d443014cc730f7de6fe6ac0d81d39a77bfe37a40",
+				"dweb:/ipfs/QmXpWud1KWAC5jY6trEkEeFWkJ1WXvA4frCJgcHPymwcGJ"
+			]
+		},
+		"keep-network/sortition-pools/Rewards.sol": {
+			"keccak256": "0xa74c892b30bd3714da3174a56d5ddc53469b624572f32510dc6b851ab2d69b02",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://dbf05eaae95b0f767f6e4d37544c5e511ac99d9081f7be87f840d61fde33a122",
+				"dweb:/ipfs/QmWJahpqtGw6utpEtJCXujJL6xWyGgQhcWzGSUkjnKY9rZ"
+			]
+		},
+		"keep-network/sortition-pools/SortitionPool.sol": {
+			"keccak256": "0xe87836427b2509e553e80b8f514ae733471fcbac5685513e4c6b69e2c55c9cca",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://d807d4dede922b27a0ab007905b3efa3b86a39edc1932fb93ab25833d6eba26d",
+				"dweb:/ipfs/QmSHghdQ7RDy98MoeAZ2tm8pUHt6EwhV5jETmmTJeoXp7E"
+			]
+		},
+		"keep-network/sortition-pools/SortitionTree.sol": {
+			"keccak256": "0xd32aa5f59fbba79d04b415ae615ddc620aa573d1c25fdb1992d8ad539b5cf06b",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://2180a8b740e29732989386da141e7aec0dc93e96880a2f2cc5531cc2e6fc15e4",
+				"dweb:/ipfs/QmT4Q96UNz5hcTk53bXx9635mDtxfLeFohXbrzGpfUMUBK"
+			]
+		},
+		"proxy/utils/Initializable.sol": {
+			"keccak256": "0x825e3e0d17811b0e27442b4a471eecf3af0d274e883adb1b614a63ecc3be81c4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://43793853e3dbddd9e4594ddeb861e4eb3052ca336d6b8e9b822420ef0162d227",
+				"dweb:/ipfs/QmSA6YkKCiMrvk33uQFRMqyHW6b82dbGQabHE6J9yU4Rqu"
+			]
+		},
+		"security/ReentrancyGuard.sol": {
+			"keccak256": "0x5fce7b560cac7bd16ac404a051fd168726370ce91f492cc834a167db519d6c11",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://35379b2eddecf2cd28afc0f287826588715c054169b55657031393f7d5eca88f",
+				"dweb:/ipfs/QmQ9Q3QeXmzFQCkpmgqatiA6YyvQeQKjzXjKC2cSsGVtL6"
+			]
+		},
+		"token/ERC20/IApproveAndCall.sol": {
+			"keccak256": "0x9e9a4b52035cee0fc516062a9e442bfb5501c7202b5829b7d72a028211a03a63",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://88299ccba0b8fb234df4a35e4e04ae67aeadee123ccc5b9b13df603bd9082c84",
+				"dweb:/ipfs/Qman55qZJVRpaHdYBdyPVYj3Rg3qhrfRHSFDRpdwXdY2vr"
+			]
+		},
+		"token/ERC20/IERC20.sol": {
+			"keccak256": "0x61b6e6b3fe71f0a9c1435126df2bf347b1c678ea407cb7f6d84d7fb24fc8a586",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://cc26546a7d388cc150e5b1dc2d3742b89223a036a5375bd53c0ac8aa00e49ecc",
+				"dweb:/ipfs/QmVM5nJmB1JUP3JjyTi6JkpGWf513jCr7GXHkPkMRkpfn6"
+			]
+		},
+		"token/ERC20/IERC20Upgradeable.sol": {
+			"keccak256": "0x6b3b2960f07d44eab987e0539d840dab3de19cb3e0f79ff9b4aede3fb20caa60",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7f0db8f3d411a9aa4639a9d4dd7340cc64ac801e5a3e5fdf18c5ff1dce2279ab",
+				"dweb:/ipfs/Qmf2ubJXTBNeLd194QmQ7JJvCJfvCZzFNAe8gE8wkYBwgc"
+			]
+		},
+		"token/ERC20/IERC20WithPermit.sol": {
+			"keccak256": "0x645f90e850206b1e221b0346ed55daf18cfcaf4244e57e3d0d3b84de2455abdd",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c50cc76ed9d97310b47f7e6836c956ebc76b93f5249e1de7bc95d5e06382a43c",
+				"dweb:/ipfs/QmWPk8isXL3Gme3aEdxbbNxssTYpiNtiT3kujsyD38UtL6"
+			]
+		},
+		"token/ERC20/extensions/IERC20Metadata.sol": {
+			"keccak256": "0x6dd36a681c37c6c28b5b66db5277af0817f4e4e11fc8da3679b77561375e2ffc",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b2ad10ce1013e6d4ebda4362f28497e3357930cca3a951055bca01e902dc129d",
+				"dweb:/ipfs/QmQFg6J5BFvg6C5zP3zZZQqVSgB4nxwUeceMsL2vPHX5Kc"
+			]
+		},
+		"token/ERC20/extensions/IERC20PermitUpgradeable.sol": {
+			"keccak256": "0x9173fb1644e5095f6273acfec0418f6247c5af983d8bde3a58c722dfc66809a3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c00ab0377a7e5b1f6ebaad14959f675d8ebfa0b6c1aff343dc2bc1c76a65dbc1",
+				"dweb:/ipfs/QmYBesp1SB7rRuCVpRi2qx72o5XYPrC35rwN2GtXDEy9xd"
+			]
+		},
+		"token/ERC20/utils/SafeERC20Upgradeable.sol": {
+			"keccak256": "0x67803b478f21b95f7f16194682891739a7bfd9fd8d93cc0d7ab69585d9d2c029",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0ca38c8b879a5c5c60ddc85abc7ec39a65f0f70c940fc624421e5bae52d011d7",
+				"dweb:/ipfs/Qmc7Eyts653yMVctct2FGFZ4TGfsTzLQtAn3k7Q74fTGGU"
+			]
+		},
+		"token/IReceiveApproval.sol": {
+			"keccak256": "0x432759a04feb83d1b293e8040de7edd52aa5827db9bc54179203b03d1c5f4c96",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1a8a06296166140e26f24bfa4fc8c22e80fc092f66da007da2d52728a70a45fc",
+				"dweb:/ipfs/QmR12KfRp2vNd3pfgC9nbf1fzdivStic3Zzi23bGkos9xk"
+			]
+		},
+		"utils/AddressUpgradeable.sol": {
+			"keccak256": "0xca6075c066d8541c7a862e6dbeaa9243bb9fafc444f42d0f9a3f14583e26208f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ee4b3fb9987745b03f883f175f3c9578cb4415e9e30e0643f840768e7f7e6c58",
+				"dweb:/ipfs/QmVRi2tFZ75YmwYP5KQMyerGo8GCXAZSRQP7NZTgHhv7kj"
+			]
+		},
+		"utils/Bytes.sol": {
+			"keccak256": "0x33bf55ca36b9d95931d5e8917d19908b358c3287f3641c630e6c3d083e1755a5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b2210687de678cbff09b72942def4e7f3ffeb2c9d2d8af875d1a05f87d9e27c7",
+				"dweb:/ipfs/QmbMfaiKxwgEdBJGAEiKHNXviZfPNjVPhFdun4KZMtw3Rg"
+			]
+		},
+		"utils/Context.sol": {
+			"keccak256": "0x5aaa249b8d9fab3c38526c043868d8527a1094a2de8a118300dbea6712a940fa",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b1b10ca5496d2ee094c9efc3939be6d7a43238b92875eb375dca554c4f0643c3",
+				"dweb:/ipfs/QmebspA7N9rx5ht3m25X2pW7sT474fcWeEuYagger9XKtd"
+			]
+		},
+		"utils/ContextUpgradeable.sol": {
+			"keccak256": "0xe6521d39c94d7c6f8eea9b2c12cfac0582467911f984d58f81d43816016a78d0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://fde3c57c8205a20dcdeb5c8d5b578866957c75c2e6a5acafe54d27d88de1a910",
+				"dweb:/ipfs/QmXahbf7xB2JrAhUJQM6hh8SJWRb6VjWJdtyQzeVpA54dy"
+			]
+		},
+		"utils/Panic.sol": {
+			"keccak256": "0x65b70701a8c88ab141b75d2442f0f44cd2566925198333d42fa31c5a47472fb9",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://346ce94c5e424781cde6c6332811ebb3945e8dbda498c873652b2c32457d04de",
+				"dweb:/ipfs/QmUKd96ku7MrMMwRPBGZ81ieNiTnC3LF8E9yEAPjF6c1Vi"
+			]
+		},
+		"utils/SafeCastUpgradeable.sol": {
+			"keccak256": "0xd301bca5c55a2c0d96b2db9148d210505ecd8c48995cf01808e31ca7ae7ca9e2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5879d12c25e706939dfbfb8549088baa7c4ca149fc08ce03b7171d2bad0fa247",
+				"dweb:/ipfs/QmeBPK5wbPRsGidUJtpiY74RF6ygtp5pEQjTjpH9z1bDmM"
+			]
+		},
+		"utils/Strings.sol": {
+			"keccak256": "0x8fb7e3a358cee6df3d0922e12084f6fe01ac34db1ecd794a72b6f805b1cd20f3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5ab5bbb40b0f0c961c7df80aab4937be7f25209eb4e5809717a6cee4bc4ccdcf",
+				"dweb:/ipfs/QmbfteNntNXCEdMCvLYujNgLSxiG6sXRMjD1TtTs74zLeo"
+			]
+		},
+		"utils/cryptography/ECDSA.sol": {
+			"keccak256": "0x30278c7070f4d68779b457f10226843624dcc9b5cd3eee81aea6e84aa2cd18f0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5b77779a52b373ddce228c3650f6aa92c6def88355e925131ea51700649c216d",
+				"dweb:/ipfs/QmfR7XiMqqczo8r9L3LHD5KuN48pHvgeqaHdvQyryth3iT"
+			]
+		},
+		"utils/cryptography/ECDSAUpgradeable.sol": {
+			"keccak256": "0xe828f08dbe3e0ee9a6830bacfd2523071141a1044b8c14da437428a71c91ad94",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6cca1d70f7f7bdb720934b710ac6fe40c15e2260b3bc64f555d7a18f1a973d03",
+				"dweb:/ipfs/QmXBQ9vSnadsuJ45NeofZgs4e8AgZW4bFSeu6TqSzStQKC"
+			]
+		},
+		"utils/cryptography/MessageHashUtils.sol": {
+			"keccak256": "0x1eabefa81e71f70fd831f6e1cbf2fb7fb9eca0c26d0708392863a1ff13d2851d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://bcc56f7f92e631a354fefc5d9963516a1a4538ba4cc1539a8e864cb2e1a4e2fe",
+				"dweb:/ipfs/QmTP1WXdSicsdxXLQM2V5NLnWrBPCnhAwbvJxCe3iyLpHT"
+			]
+		},
+		"utils/math/Math.sol": {
+			"keccak256": "0x51d31fc651e9f01bc130bd22f6fbc8b0c99934f1d5134e64b5bccf65d955103d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://4d998f9db0593c321f3944a21d874c50dfef86932b167fdd0e8b5ccb5067c01e",
+				"dweb:/ipfs/Qmc41oh3DttfbY2PQx3SFUKctwK82zvsSDJtqbXH2EcAvQ"
+			]
+		},
+		"utils/math/SafeCast.sol": {
+			"keccak256": "0x18f4be17db22af11210bd4f8ecd87179931e9c487b1d79e521022af5bb212132",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c2469ea43900299368edb0fb76da3a4041e4366bdadfddee2ceefbe835273c3d",
+				"dweb:/ipfs/QmXGj48HZE4t7ujSZGgABMPGDFfRK5b9epkV7LfGfbKVYM"
+			]
+		},
+		"utils/math/SignedMath.sol": {
+			"keccak256": "0x14da9f0e8cb28ea316feb313ffbf5434709e2a565f1c8b951ac9fb0a89d69c33",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0b35c0a7aa839fb61228631362ef330e8e7ac0f0eaca35f5fcdda80382967e02",
+				"dweb:/ipfs/QmeW9gd8ZRYhq2utdsVkV4GuTLE3REGJ5EXH4ybCujGdXT"
+			]
+		},
+		"vault/IVault.sol": {
+			"keccak256": "0xb8ae26cf73603eeb036f4a1f31473e5081cf715cf44274af3fd9dc5b3272dd3e",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://cb0d9defb8835da948b59c2bfeec151621625961f7257722c478a261eedb5121",
+				"dweb:/ipfs/QmX2MxGSpxt3vaHM3cBdPRFbrgus6jzYCDnk2wPDEicnVk"
+			]
+		}
+	},
+	"version": 1
+}

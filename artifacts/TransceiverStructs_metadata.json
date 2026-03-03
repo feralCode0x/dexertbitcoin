@@ -1,0 +1,912 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "prefix",
+						"type": "bytes4"
+					}
+				],
+				"name": "IncorrectPrefix",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "providedIndex",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "numTransceivers",
+						"type": "uint256"
+					}
+				],
+				"name": "InvalidInstructionIndex",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "size",
+						"type": "uint256"
+					}
+				],
+				"name": "PayloadTooLong",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "lastIndex",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "instructionIndex",
+						"type": "uint256"
+					}
+				],
+				"name": "UnorderedInstructions",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "prefix",
+						"type": "bytes4"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "sourceNttManagerAddress",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "recipientNttManagerAddress",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes",
+						"name": "nttManagerMessage",
+						"type": "bytes"
+					},
+					{
+						"internalType": "bytes",
+						"name": "transceiverPayload",
+						"type": "bytes"
+					}
+				],
+				"name": "buildAndEncodeTransceiverMessage",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "sourceNttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "recipientNttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes",
+								"name": "nttManagerPayload",
+								"type": "bytes"
+							},
+							{
+								"internalType": "bytes",
+								"name": "transceiverPayload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverMessage",
+						"name": "",
+						"type": "tuple"
+					},
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"name": "decodeTransceiverInit",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes4",
+								"name": "transceiverIdentifier",
+								"type": "bytes4"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "nttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "uint8",
+								"name": "nttManagerMode",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "tokenAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "uint8",
+								"name": "tokenDecimals",
+								"type": "uint8"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverInit",
+						"name": "init",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"name": "decodeTransceiverRegistration",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes4",
+								"name": "transceiverIdentifier",
+								"type": "bytes4"
+							},
+							{
+								"internalType": "uint16",
+								"name": "transceiverChainId",
+								"type": "uint16"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "transceiverAddress",
+								"type": "bytes32"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverRegistration",
+						"name": "registration",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "TrimmedAmount",
+								"name": "amount",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "sourceToken",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "to",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "uint16",
+								"name": "toChain",
+								"type": "uint16"
+							}
+						],
+						"internalType": "struct TransceiverStructs.NativeTokenTransfer",
+						"name": "m",
+						"type": "tuple"
+					}
+				],
+				"name": "encodeNativeTokenTransfer",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "sender",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.NttManagerMessage",
+						"name": "m",
+						"type": "tuple"
+					}
+				],
+				"name": "encodeNttManagerMessage",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes4",
+								"name": "transceiverIdentifier",
+								"type": "bytes4"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "nttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "uint8",
+								"name": "nttManagerMode",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "tokenAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "uint8",
+								"name": "tokenDecimals",
+								"type": "uint8"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverInit",
+						"name": "init",
+						"type": "tuple"
+					}
+				],
+				"name": "encodeTransceiverInit",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint8",
+								"name": "index",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverInstruction",
+						"name": "instruction",
+						"type": "tuple"
+					}
+				],
+				"name": "encodeTransceiverInstruction",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint8",
+								"name": "index",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverInstruction[]",
+						"name": "instructions",
+						"type": "tuple[]"
+					}
+				],
+				"name": "encodeTransceiverInstructions",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "prefix",
+						"type": "bytes4"
+					},
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "sourceNttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "recipientNttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes",
+								"name": "nttManagerPayload",
+								"type": "bytes"
+							},
+							{
+								"internalType": "bytes",
+								"name": "transceiverPayload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverMessage",
+						"name": "m",
+						"type": "tuple"
+					}
+				],
+				"name": "encodeTransceiverMessage",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes4",
+								"name": "transceiverIdentifier",
+								"type": "bytes4"
+							},
+							{
+								"internalType": "uint16",
+								"name": "transceiverChainId",
+								"type": "uint16"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "transceiverAddress",
+								"type": "bytes32"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverRegistration",
+						"name": "registration",
+						"type": "tuple"
+					}
+				],
+				"name": "encodeTransceiverRegistration",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint16",
+						"name": "sourceChainId",
+						"type": "uint16"
+					},
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "sender",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.NttManagerMessage",
+						"name": "m",
+						"type": "tuple"
+					}
+				],
+				"name": "nttManagerMessageDigest",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"name": "parseNativeTokenTransfer",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "TrimmedAmount",
+								"name": "amount",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "sourceToken",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "to",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "uint16",
+								"name": "toChain",
+								"type": "uint16"
+							}
+						],
+						"internalType": "struct TransceiverStructs.NativeTokenTransfer",
+						"name": "nativeTokenTransfer",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"name": "parseNttManagerMessage",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "sender",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.NttManagerMessage",
+						"name": "nttManagerMessage",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "expectedPrefix",
+						"type": "bytes4"
+					},
+					{
+						"internalType": "bytes",
+						"name": "payload",
+						"type": "bytes"
+					}
+				],
+				"name": "parseTransceiverAndNttManagerMessage",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "sourceNttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "recipientNttManagerAddress",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes",
+								"name": "nttManagerPayload",
+								"type": "bytes"
+							},
+							{
+								"internalType": "bytes",
+								"name": "transceiverPayload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverMessage",
+						"name": "",
+						"type": "tuple"
+					},
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes32",
+								"name": "sender",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.NttManagerMessage",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					}
+				],
+				"name": "parseTransceiverInstructionChecked",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint8",
+								"name": "index",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverInstruction",
+						"name": "instruction",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					},
+					{
+						"internalType": "uint256",
+						"name": "offset",
+						"type": "uint256"
+					}
+				],
+				"name": "parseTransceiverInstructionUnchecked",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint8",
+								"name": "index",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverInstruction",
+						"name": "instruction",
+						"type": "tuple"
+					},
+					{
+						"internalType": "uint256",
+						"name": "nextOffset",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "encoded",
+						"type": "bytes"
+					},
+					{
+						"internalType": "uint256",
+						"name": "numRegisteredTransceivers",
+						"type": "uint256"
+					}
+				],
+				"name": "parseTransceiverInstructions",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint8",
+								"name": "index",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bytes",
+								"name": "payload",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct TransceiverStructs.TransceiverInstruction[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"errors": {
+				"IncorrectPrefix(bytes4)": [
+					{
+						"details": "Selector 0x56d2569d.",
+						"params": {
+							"prefix": "The prefix that was found in the encoded message."
+						}
+					}
+				],
+				"InvalidInstructionIndex(uint256,uint256)": [
+					{
+						"details": "We index from 0 so if providedIndex == numTransceivers then we're out-of-bounds tooSelector 0x689f5016.",
+						"params": {
+							"numTransceivers": "The number of registered transceivers",
+							"providedIndex": "The index specified in the instruction"
+						}
+					}
+				],
+				"PayloadTooLong(uint256)": [
+					{
+						"details": "Selector 0xa3419691.",
+						"params": {
+							"size": "The size of the payload."
+						}
+					}
+				],
+				"UnorderedInstructions(uint256,uint256)": [
+					{
+						"details": "Selector 0x0555a4b9.",
+						"params": {
+							"instructionIndex": "The instruction index that was unordered",
+							"lastIndex": "Last parsed instruction index"
+						}
+					}
+				]
+			},
+			"kind": "dev",
+			"methods": {
+				"encodeTransceiverInstructions(TransceiverStructs.TransceiverInstruction[])": {
+					"details": "Encode an array of multiple variable-length transceiver-specific instructions.      The serialization format is:      - instructionsLength - 1 byte      - `instructionsLength` number of serialized `TransceiverInstruction` types."
+				},
+				"parseNativeTokenTransfer(bytes)": {
+					"details": "Parse a NativeTokenTransfer.",
+					"params": {
+						"encoded": "The byte array corresponding to the encoded message"
+					},
+					"returns": {
+						"nativeTokenTransfer": "The parsed NativeTokenTransfer struct."
+					}
+				},
+				"parseNttManagerMessage(bytes)": {
+					"params": {
+						"encoded": "The byte array corresponding to the encoded message"
+					},
+					"returns": {
+						"nttManagerMessage": "The parsed NttManagerMessage struct."
+					}
+				},
+				"parseTransceiverAndNttManagerMessage(bytes4,bytes)": {
+					"details": "Parses the payload of an Transceiver message and returns      the parsed NttManagerMessage struct.",
+					"params": {
+						"expectedPrefix": "The prefix that should be encoded in the nttManager message.",
+						"payload": "The payload sent across the wire."
+					}
+				}
+			},
+			"stateVariables": {
+				"NTT_PREFIX": {
+					"details": "Prefix for all NativeTokenTransfer payloads      This is 0x99'N''T''T'"
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"errors": {
+				"IncorrectPrefix(bytes4)": [
+					{
+						"notice": "Error thrown when the prefix of an encoded message         does not match the expected value."
+					}
+				],
+				"InvalidInstructionIndex(uint256,uint256)": [
+					{
+						"notice": "Error thrown when a transceiver instruction index         is greater than the number of registered transceivers"
+					}
+				],
+				"PayloadTooLong(uint256)": [
+					{
+						"notice": "Error thrown when the payload length exceeds the allowed maximum."
+					}
+				],
+				"UnorderedInstructions(uint256,uint256)": [
+					{
+						"notice": "Error thrown when the transceiver instructions aren't         encoded with strictly increasing indices"
+					}
+				]
+			},
+			"kind": "user",
+			"methods": {
+				"parseNttManagerMessage(bytes)": {
+					"notice": "Parse a NttManagerMessage."
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"cross-chain/wormhole/TransceiverStructs.sol": "TransceiverStructs"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"cross-chain/wormhole/TransceiverStructs.sol": {
+			"keccak256": "0x29e6d8739feecf5799af38f7f16c7a48c4eca6016d61b69508e18e8436ac261b",
+			"license": "Apache 2",
+			"urls": [
+				"bzz-raw://d0a0aeade8b1029ff95514dcb2efd6a37dec3fc96dfa94429590e78d6fbdcd8e",
+				"dweb:/ipfs/QmeovU4YnJAoUi2HcdUmCnhFCvZ8bNAvovShuZJojm5uCq"
+			]
+		},
+		"cross-chain/wormhole/TrimmedAmount.sol": {
+			"keccak256": "0xf95d2fdbe6d5ce97281caa5bded9155db36a2ad57fbe3f78d303a87cfb2358b1",
+			"license": "Apache 2",
+			"urls": [
+				"bzz-raw://49a75124b79e0e405da813b5a888ccb40af9d87137ccd1f505b3375230f67b57",
+				"dweb:/ipfs/QmdEAjipMVpwfFMyyxBvyAm2ztEvon98oB411GEWEtTnS9"
+			]
+		}
+	},
+	"version": 1
+}

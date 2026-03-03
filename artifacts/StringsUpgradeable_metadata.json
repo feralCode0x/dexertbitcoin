@@ -1,0 +1,62 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"details": "String operations.",
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"utils/Stringsupgradeable.sol": "StringsUpgradeable"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"utils/Stringsupgradeable.sol": {
+			"keccak256": "0x4a8630bcd3d503cab2ae2a32a2362f97db0b755a440a15098260e68159cfff4c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b431ef1d453c89345772538c462375bb85c8d3959a86647556da5e2b6a8d38ff",
+				"dweb:/ipfs/QmWibc5846VeFsgit3AViGCQMbBPPye435AdxPdCvq3zqa"
+			]
+		},
+		"utils/math/MathUpgradeable.sol": {
+			"keccak256": "0x29129c51fbe55b241b2f2702b994c654c6b1f008431ccf26518f47f2182fbbd3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://84283be939b772333bee1475cc160271e0f305ce3f683e0a57fc39861426537c",
+				"dweb:/ipfs/QmT2d6UWwtYi1hrGoXDXWQGY9vp4quai6tQfaJpvwhh1mK"
+			]
+		},
+		"utils/math/SignedMathUpgradeable.sol": {
+			"keccak256": "0x3aff4377990dea09fbddd20aac048c5146d0be6af5aedc94448d35713918b7a6",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8cb5519c85bb40953269e73341beebc73e160d02eb0a9e0bf911cbb09361295c",
+				"dweb:/ipfs/QmWVftvhZ2ktwLBL8wLBKGm6dPWhFbraprjj55613but3Y"
+			]
+		}
+	},
+	"version": 1
+}

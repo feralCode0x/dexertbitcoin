@@ -1,0 +1,78 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "interfaceId",
+						"type": "bytes4"
+					}
+				],
+				"name": "supportsInterface",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Implementation of the {IERC165} interface. Contracts that want to implement ERC-165 should inherit from this contract and override {supportsInterface} to check for the additional interface id that will be supported. For example: ```solidity function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId); } ```",
+			"kind": "dev",
+			"methods": {
+				"supportsInterface(bytes4)": {
+					"details": "Returns true if this contract implements the interface defined by `interfaceId`. See the corresponding https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section] to learn more about how these ids are created. This function call must use less than 30 000 gas."
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"utils/introspection/ERC165.sol": "ERC165"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"utils/introspection/ERC165.sol": {
+			"keccak256": "0x8565b11dc136e1574bbd20b3213f313fd568f3000d20d4760f1182b770150da0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b26d5df6012d72258634110a98c423c342785b0726f5fe3c015bc734bb6e03f0",
+				"dweb:/ipfs/QmV4iPHGy5XkVUAk3N4qqevBKCzWY1muJtrKWL4ghJk1Vf"
+			]
+		},
+		"utils/introspection/IERC165.sol": {
+			"keccak256": "0xdc619a4d163a794dbbe2ba4da3f09a8e2aa2be5a2fdae3dafd58ad65ec7c5370",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2ad2ff4c087be4390d93c0531304e8b61f094f0204964ba11b8c83728f7def23",
+				"dweb:/ipfs/QmSEoafaovZjufyc4h1iELNoBj3jC8nbaXmhzY5iiBQKRC"
+			]
+		}
+	},
+	"version": 1
+}

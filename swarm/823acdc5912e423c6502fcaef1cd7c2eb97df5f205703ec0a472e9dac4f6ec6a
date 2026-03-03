@@ -1,0 +1,52 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			".deps/npm/@keep-network/sortition-pools/contracts/Position.sol": "Position"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		".deps/npm/@keep-network/sortition-pools/contracts/Constants.sol": {
+			"keccak256": "0xaef690ced707935745ff1482b7bb9bd9eb77bf6a39c717465e64cf12db8a7d39",
+			"urls": [
+				"bzz-raw://637f9a146bc321649052561cbc980e3ce1638ff2d6d03b9fe8af338607bdc392",
+				"dweb:/ipfs/QmY91uBG7Sk29QYC3oGVwG5TYjgxwN3ZF5ZDaU6iiQXtW3"
+			]
+		},
+		".deps/npm/@keep-network/sortition-pools/contracts/Position.sol": {
+			"keccak256": "0x2ca0857dbf2017d5b0eef82a087eb849d9388edde85b77cca9a1955563d9f457",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://968a8f75b8f91cea6d8260717992f1aef4a6718924a9b6a4ddadc1ead8614a14",
+				"dweb:/ipfs/QmXJJffcwAc8L6zSxJfFbsxwU6uACRmdHi7pGmyG9rGZtb"
+			]
+		}
+	},
+	"version": 1
+}

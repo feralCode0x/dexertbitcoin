@@ -1,0 +1,130 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "length",
+						"type": "uint256"
+					}
+				],
+				"name": "StringsInsufficientHexLength",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "StringsInvalidAddressFormat",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "StringsInvalidChar",
+				"type": "error"
+			}
+		],
+		"devdoc": {
+			"details": "String operations.",
+			"errors": {
+				"StringsInsufficientHexLength(uint256,uint256)": [
+					{
+						"details": "The `value` string doesn't fit in the specified `length`."
+					}
+				],
+				"StringsInvalidAddressFormat()": [
+					{
+						"details": "The string being parsed is not a properly formatted address."
+					}
+				],
+				"StringsInvalidChar()": [
+					{
+						"details": "The string being parsed contains characters that are not in scope of the given base."
+					}
+				]
+			},
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"utils/Strings.sol": "Strings"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"utils/Bytes.sol": {
+			"keccak256": "0x33bf55ca36b9d95931d5e8917d19908b358c3287f3641c630e6c3d083e1755a5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b2210687de678cbff09b72942def4e7f3ffeb2c9d2d8af875d1a05f87d9e27c7",
+				"dweb:/ipfs/QmbMfaiKxwgEdBJGAEiKHNXviZfPNjVPhFdun4KZMtw3Rg"
+			]
+		},
+		"utils/Panic.sol": {
+			"keccak256": "0x65b70701a8c88ab141b75d2442f0f44cd2566925198333d42fa31c5a47472fb9",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://346ce94c5e424781cde6c6332811ebb3945e8dbda498c873652b2c32457d04de",
+				"dweb:/ipfs/QmUKd96ku7MrMMwRPBGZ81ieNiTnC3LF8E9yEAPjF6c1Vi"
+			]
+		},
+		"utils/Strings.sol": {
+			"keccak256": "0x8fb7e3a358cee6df3d0922e12084f6fe01ac34db1ecd794a72b6f805b1cd20f3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5ab5bbb40b0f0c961c7df80aab4937be7f25209eb4e5809717a6cee4bc4ccdcf",
+				"dweb:/ipfs/QmbfteNntNXCEdMCvLYujNgLSxiG6sXRMjD1TtTs74zLeo"
+			]
+		},
+		"utils/math/Math.sol": {
+			"keccak256": "0x51d31fc651e9f01bc130bd22f6fbc8b0c99934f1d5134e64b5bccf65d955103d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://4d998f9db0593c321f3944a21d874c50dfef86932b167fdd0e8b5ccb5067c01e",
+				"dweb:/ipfs/Qmc41oh3DttfbY2PQx3SFUKctwK82zvsSDJtqbXH2EcAvQ"
+			]
+		},
+		"utils/math/SafeCast.sol": {
+			"keccak256": "0x18f4be17db22af11210bd4f8ecd87179931e9c487b1d79e521022af5bb212132",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c2469ea43900299368edb0fb76da3a4041e4366bdadfddee2ceefbe835273c3d",
+				"dweb:/ipfs/QmXGj48HZE4t7ujSZGgABMPGDFfRK5b9epkV7LfGfbKVYM"
+			]
+		},
+		"utils/math/SignedMath.sol": {
+			"keccak256": "0x14da9f0e8cb28ea316feb313ffbf5434709e2a565f1c8b951ac9fb0a89d69c33",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0b35c0a7aa839fb61228631362ef330e8e7ac0f0eaca35f5fcdda80382967e02",
+				"dweb:/ipfs/QmeW9gd8ZRYhq2utdsVkV4GuTLE3REGJ5EXH4ybCujGdXT"
+			]
+		}
+	},
+	"version": 1
+}

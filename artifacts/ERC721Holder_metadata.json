@@ -1,0 +1,94 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"name": "onERC721Received",
+				"outputs": [
+					{
+						"internalType": "bytes4",
+						"name": "",
+						"type": "bytes4"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"custom:stateless": "",
+			"details": "Implementation of the {IERC721Receiver} interface. Accepts all token transfers. Make sure the contract is able to use its token with {IERC721-safeTransferFrom}, {IERC721-approve} or {IERC721-setApprovalForAll}.",
+			"kind": "dev",
+			"methods": {
+				"onERC721Received(address,address,uint256,bytes)": {
+					"details": "See {IERC721Receiver-onERC721Received}. Always returns `IERC721Receiver.onERC721Received.selector`."
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"token/ERC721/utils/ERC721Holder.sol": "ERC721Holder"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"token/ERC721/IERC721Receiver.sol": {
+			"keccak256": "0xd2f9160282fd675129afd01338e67a0f406849efa164c2a9b315aadfd1388664",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://87456e3601356845fbebeea4749c28196bc265d6d9efd03d6a21f77e4f99d7a0",
+				"dweb:/ipfs/QmbFGVQkUnXWvhmQqipyfNw65bHJF6CMrRpTUA2nQ3H65A"
+			]
+		},
+		"token/ERC721/utils/ERC721Holder.sol": {
+			"keccak256": "0x0df019701e204745f9875da0f235862f814b24bf095211b1277b497b1726ad1c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5ef5723019fbe6499ce921f2821b41ee177e40c1fa6f44f40d379b247b6b2a6f",
+				"dweb:/ipfs/Qmb9weZb5DQZMUUydk8GaDtuQWnvATgRkDRzY6Lpm7EqEg"
+			]
+		}
+	},
+	"version": 1
+}

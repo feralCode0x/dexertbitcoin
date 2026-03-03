@@ -1,0 +1,154 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "InvalidInitialization",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "NotInitializing",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "version",
+						"type": "uint64"
+					}
+				],
+				"name": "Initialized",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "Paused",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "Unpaused",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "paused",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Contract module which allows children to implement an emergency stop mechanism that can be triggered by an authorized account. This module is used through inheritance. It will make available the modifiers `whenNotPaused` and `whenPaused`, which can be applied to the functions of your contract. Note that they will not be pausable by simply including this module, only once the modifiers are put in place.",
+			"errors": {
+				"InvalidInitialization()": [
+					{
+						"details": "The contract is already initialized."
+					}
+				],
+				"NotInitializing()": [
+					{
+						"details": "The contract is not initializing."
+					}
+				]
+			},
+			"events": {
+				"Paused(address)": {
+					"details": "Emitted when the pause is triggered by `account`."
+				},
+				"Unpaused(address)": {
+					"details": "Emitted when the pause is lifted by `account`."
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"paused()": {
+					"details": "Returns true if the contract is paused, and false otherwise."
+				}
+			},
+			"stateVariables": {
+				"__gap": {
+					"details": "This empty reserved space is put in place to allow future versions to add new variables without shifting down storage in the inheritance chain. See https://docs.openzeppelin.com/contracts/4.x/upgradeable#storage_gaps"
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"security/PausableUpgradeable.sol": "PausableUpgradeable"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"proxy/utils/Initializable.sol": {
+			"keccak256": "0x825e3e0d17811b0e27442b4a471eecf3af0d274e883adb1b614a63ecc3be81c4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://43793853e3dbddd9e4594ddeb861e4eb3052ca336d6b8e9b822420ef0162d227",
+				"dweb:/ipfs/QmSA6YkKCiMrvk33uQFRMqyHW6b82dbGQabHE6J9yU4Rqu"
+			]
+		},
+		"security/PausableUpgradeable.sol": {
+			"keccak256": "0x751ef1e8a9f672de8e9ecad783fb335995a10a6b303e7773af2b76946f68a9e5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1552290dae21572c9a7557e8114e48f50f3ac27aa5f130c6d5dd5fc1aa8a534c",
+				"dweb:/ipfs/QmZFvHfXbMnkSyLWTkDN8FrVHSiRtTHMfHLG5u4AJ8t5Dd"
+			]
+		},
+		"utils/ContextUpgradeable.sol": {
+			"keccak256": "0xe6521d39c94d7c6f8eea9b2c12cfac0582467911f984d58f81d43816016a78d0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://fde3c57c8205a20dcdeb5c8d5b578866957c75c2e6a5acafe54d27d88de1a910",
+				"dweb:/ipfs/QmXahbf7xB2JrAhUJQM6hh8SJWRb6VjWJdtyQzeVpA54dy"
+			]
+		}
+	},
+	"version": 1
+}

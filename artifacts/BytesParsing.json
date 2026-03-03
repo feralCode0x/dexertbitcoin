@@ -1,0 +1,57 @@
+{
+	"deploy": {
+		"VM:-": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"main:1": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"sepolia:11155111": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"Custom": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		}
+	},
+	"data": {
+		"bytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"linkReferences": {},
+			"object": "60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea264697066735822122069f7feebea1d27fd9db2b73d3b2bed6c4a8e0f97e6321c6a505d5f86a265c91764736f6c63430008110033",
+			"opcodes": "PUSH1 0x56 PUSH1 0x37 PUSH1 0xB DUP3 DUP3 DUP3 CODECOPY DUP1 MLOAD PUSH1 0x0 BYTE PUSH1 0x73 EQ PUSH1 0x2A JUMPI PUSH4 0x4E487B71 PUSH1 0xE0 SHL PUSH1 0x0 MSTORE PUSH1 0x0 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST ADDRESS PUSH1 0x0 MSTORE PUSH1 0x73 DUP2 MSTORE8 DUP3 DUP2 RETURN INVALID PUSH20 0x0 ADDRESS EQ PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 PUSH10 0xF7FEEBEA1D27FD9DB2B7 RETURNDATASIZE EXTCODESIZE 0x2B 0xED PUSH13 0x4A8E0F97E6321C6A505D5F86A2 PUSH6 0xC91764736F6C PUSH4 0x43000811 STOP CALLER ",
+			"sourceMap": "293:2599:0:-:0;;;;;;;;;;;;;;;-1:-1:-1;;;293:2599:0;;;;;;;;;;;;;;;;;"
+		},
+		"deployedBytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"immutableReferences": {},
+			"linkReferences": {},
+			"object": "73000000000000000000000000000000000000000030146080604052600080fdfea264697066735822122069f7feebea1d27fd9db2b73d3b2bed6c4a8e0f97e6321c6a505d5f86a265c91764736f6c63430008110033",
+			"opcodes": "PUSH20 0x0 ADDRESS EQ PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 PUSH10 0xF7FEEBEA1D27FD9DB2B7 RETURNDATASIZE EXTCODESIZE 0x2B 0xED PUSH13 0x4A8E0F97E6321C6A505D5F86A2 PUSH6 0xC91764736F6C PUSH4 0x43000811 STOP CALLER ",
+			"sourceMap": "293:2599:0:-:0;;;;;;;;"
+		},
+		"gasEstimates": {
+			"creation": {
+				"codeDepositCost": "17200",
+				"executionCost": "103",
+				"totalCost": "17303"
+			},
+			"internal": {
+				"asBytes32Unchecked(bytes memory,uint256)": "infinite",
+				"asBytes4Unchecked(bytes memory,uint256)": "infinite",
+				"asUint16Unchecked(bytes memory,uint256)": "infinite",
+				"asUint64Unchecked(bytes memory,uint256)": "infinite",
+				"asUint8Unchecked(bytes memory,uint256)": "infinite",
+				"checkLength(bytes memory,uint256)": "infinite",
+				"sliceUnchecked(bytes memory,uint256,uint256)": "infinite"
+			}
+		},
+		"methodIdentifiers": {}
+	},
+	"abi": []
+}

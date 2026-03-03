@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"cross-chain/wormhole/TrimmedAmount.sol": "TrimmedAmountLib"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"cross-chain/wormhole/TrimmedAmount.sol": {
+			"keccak256": "0xf95d2fdbe6d5ce97281caa5bded9155db36a2ad57fbe3f78d303a87cfb2358b1",
+			"license": "Apache 2",
+			"urls": [
+				"bzz-raw://49a75124b79e0e405da813b5a888ccb40af9d87137ccd1f505b3375230f67b57",
+				"dweb:/ipfs/QmdEAjipMVpwfFMyyxBvyAm2ztEvon98oB411GEWEtTnS9"
+			]
+		}
+	},
+	"version": 1
+}

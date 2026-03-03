@@ -1,0 +1,879 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "contract IERC20",
+						"name": "_dbtcV1",
+						"type": "address"
+					},
+					{
+						"internalType": "contract DBTC",
+						"name": "_dbtcV2",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_unmintFee",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "OwnableInvalidOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "OwnableUnauthorizedAccount",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					}
+				],
+				"name": "SafeERC20FailedOperation",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Minted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newUnmintFee",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					}
+				],
+				"name": "UnmintFeeUpdateInitiated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newUnmintFee",
+						"type": "uint256"
+					}
+				],
+				"name": "UnmintFeeUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "fee",
+						"type": "uint256"
+					}
+				],
+				"name": "Unminted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "newVendingMachine",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					}
+				],
+				"name": "VendingMachineUpgradeInitiated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "newVendingMachine",
+						"type": "address"
+					}
+				],
+				"name": "VendingMachineUpgraded",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "FLOATING_POINT_DIVISOR",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "GOVERNANCE_DELAY",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "dbtcV1",
+				"outputs": [
+					{
+						"internalType": "contract IERC20",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "dbtcV2",
+				"outputs": [
+					{
+						"internalType": "contract DBTC",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "finalizeUnmintFeeUpdate",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "finalizeVendingMachineUpgrade",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getRemainingUnmintFeeUpdateTime",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getRemainingVendingMachineUpgradeTime",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_newUnmintFee",
+						"type": "uint256"
+					}
+				],
+				"name": "initiateUnmintFeeUpdate",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_newVendingMachine",
+						"type": "address"
+					}
+				],
+				"name": "initiateVendingMachineUpgrade",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "mint",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "newUnmintFee",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "newVendingMachine",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"name": "receiveApproval",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newInitiator",
+						"type": "address"
+					}
+				],
+				"name": "transferUnmintFeeUpdateInitiatorRole",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newInitiator",
+						"type": "address"
+					}
+				],
+				"name": "transferVendingMachineUpgradeInitiatorRole",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "unmint",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "unmintFee",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "unmintFeeFor",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "unmintFeeUpdateInitiatedTimestamp",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "unmintFeeUpdateInitiator",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "vendingMachineUpgradeInitiatedTimestamp",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "vendingMachineUpgradeInitiator",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "withdrawFees",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"errors": {
+				"OwnableInvalidOwner(address)": [
+					{
+						"details": "The owner is not a valid owner account. (eg. `address(0)`)"
+					}
+				],
+				"OwnableUnauthorizedAccount(address)": [
+					{
+						"details": "The caller account is not authorized to perform an operation."
+					}
+				],
+				"SafeERC20FailedOperation(address)": [
+					{
+						"details": "An operation with an ERC-20 token failed."
+					}
+				]
+			},
+			"kind": "dev",
+			"methods": {
+				"initiateUnmintFeeUpdate(uint256)": {
+					"params": {
+						"_newUnmintFee": "The new unmint fee"
+					}
+				},
+				"initiateVendingMachineUpgrade(address)": {
+					"params": {
+						"_newVendingMachine": "The new vending machine address"
+					}
+				},
+				"mint(uint256)": {
+					"params": {
+						"amount": "The amount of TBTC v2 to mint from TBTC v1"
+					}
+				},
+				"owner()": {
+					"details": "Returns the address of the current owner."
+				},
+				"receiveApproval(address,uint256,address,bytes)": {
+					"details": "This function is a shortcut for approve + mint. Only TBTC v1      caller is allowed and only TBTC v1 is allowed as a token to      transfer.",
+					"params": {
+						"amount": "The amount of TBTC v2 to mint from TBTC v1",
+						"from": "TBTC v1 token holder minting TBTC v2 tokens",
+						"token": "TBTC v1 token address"
+					}
+				},
+				"renounceOwnership()": {
+					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+				},
+				"transferOwnership(address)": {
+					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				},
+				"transferUnmintFeeUpdateInitiatorRole(address)": {
+					"params": {
+						"newInitiator": "The new unmint fee update initiator"
+					}
+				},
+				"transferVendingMachineUpgradeInitiatorRole(address)": {
+					"params": {
+						"newInitiator": "The new vending machine upgrade initiator"
+					}
+				},
+				"unmint(uint256)": {
+					"params": {
+						"amount": "The amount of TBTC v2 to unmint to TBTC v1"
+					}
+				},
+				"withdrawFees(address,uint256)": {
+					"params": {
+						"amount": "The amount of fees in TBTC v2 to withdraw",
+						"recipient": "The address receiving the fees"
+					}
+				}
+			},
+			"title": "TBTC v2 Vending Machine",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"FLOATING_POINT_DIVISOR()": {
+					"notice": "Divisor for precision purposes. Used to represent fractions         in parameter values."
+				},
+				"GOVERNANCE_DELAY()": {
+					"notice": "The time delay that needs to pass between initializing and         finalizing update of any governable parameter in this contract."
+				},
+				"finalizeUnmintFeeUpdate()": {
+					"notice": "Allows the contract owner to finalize unmint fee update process.         The update process needs to be first initiated with a call to         `initiateUnmintFeeUpdate` and the `GOVERNANCE_DELAY` needs to         pass."
+				},
+				"finalizeVendingMachineUpgrade()": {
+					"notice": "Allows the contract owner to finalize vending machine upgrade         process. The upgrade process needs to be first initiated with a         call to `initiateVendingMachineUpgrade` and the `GOVERNANCE_DELAY`         needs to pass. Once the upgrade is finalized, the new vending         machine will become an owner of TBTC v2 token and all TBTC v1         held by this contract will be transferred to the new vending         machine."
+				},
+				"getRemainingUnmintFeeUpdateTime()": {
+					"notice": "Get the remaining time that needs to pass until unmint fee         update can be finalized by the Governance. If the update has         not been initiated, the function reverts."
+				},
+				"getRemainingVendingMachineUpgradeTime()": {
+					"notice": "Get the remaining time that needs to pass until vending machine         upgrade can be finalized by the Governance. If the upgrade has         not been initiated, the function reverts."
+				},
+				"initiateUnmintFeeUpdate(uint256)": {
+					"notice": "Initiates unmint fee update process. The update process needs to         be finalized with a call to `finalizeUnmintFeeUpdate` function         after the `GOVERNANCE_DELAY` passes. Only unmint fee update         initiator role can initiate the update."
+				},
+				"initiateVendingMachineUpgrade(address)": {
+					"notice": "Initiates vending machine upgrade process. The upgrade process          needs to be finalized with a call to         `finalizeVendingMachineUpgrade` function after the         `GOVERNANCE_DELAY` passes. Only vending machine upgrade         initiator role can initiate the upgrade."
+				},
+				"mint(uint256)": {
+					"notice": "Mints TBTC v2 to the caller from TBTC v1 with 1:1 ratio.         The caller needs to have at least `amount` of TBTC v1 balance         approved for transfer to the `VendingMachine` before calling         this function."
+				},
+				"newVendingMachine()": {
+					"notice": "The address of a new vending machine. Set only when the upgrade         process is pending. Once the upgrade gets finalized, the new         vending machine will become an owner of TBTC v2 token."
+				},
+				"receiveApproval(address,uint256,address,bytes)": {
+					"notice": "Mints TBTC v2 to `from` address from TBTC v1 with 1:1 ratio.         `from` address needs to have at least `amount` of TBTC v1         balance approved for transfer to the `VendingMachine` before         calling this function."
+				},
+				"transferUnmintFeeUpdateInitiatorRole(address)": {
+					"notice": "Transfers unmint fee update initiator role to another address.         Can be called only by the current unmint fee update initiator."
+				},
+				"transferVendingMachineUpgradeInitiatorRole(address)": {
+					"notice": "Transfers vending machine upgrade initiator role to another         address. Can be called only by the current vending machine         upgrade initiator."
+				},
+				"unmint(uint256)": {
+					"notice": "Unmints TBTC v2 from the caller into TBTC v1. Depending on         `unmintFee` value, may require paying an additional unmint fee         in TBTC v2 in addition to the amount being unminted. To see         what is the value of the fee, please call `unmintFeeFor(amount)`         function. The caller needs to have at least         `amount + unmintFeeFor(amount)` of TBTC v2 balance approved for         transfer to the `VendingMachine` before calling this function."
+				},
+				"unmintFee()": {
+					"notice": "The fee for unminting TBTC v2 back into TBTC v1 represented as         1e18 precision fraction. The fee is proportional to the amount         being unminted and added on the top of the amount being unminted.         To calculate the fee value, the amount being unminted needs         to be multiplied by `unmintFee` and divided by 1e18.         For example, `unmintFee` set to 1000000000000000         means that 0.001 of the amount being unminted needs to be paid         to the `VendingMachine` as an unminting fee on the top of the         amount being unminted."
+				},
+				"unmintFeeFor(uint256)": {
+					"notice": "Calculates the fee that needs to be paid to the `VendingMachine`         to unmint the given amount of TBTC v2 back into TBTC v1."
+				},
+				"withdrawFees(address,uint256)": {
+					"notice": "Allows the Governance to withdraw unmint fees accumulated by         `VendingMachine`."
+				}
+			},
+			"notice": "The Vending Machine is the owner of TBTC v2 token and can mint         TBTC v2 tokens in 1:1 ratio from TBTC v1 tokens with TBTC v1         deposited in the contract as collateral. TBTC v2 can be         unminted back to TBTC v1 with or without a fee - fee parameter is         controlled by the Governance. This implementation acts as a bridge         between TBTC v1 and TBTC v2 token, allowing to mint TBTC v2 before         the system is ready and fully operational without sacrificing any         security guarantees and decentralization of the project.         Vending Machine can be upgraded in a two-step, governance-controlled         process. The new version of the Vending Machine will receive the         ownership of TBTC v2 token and entire TBTC v1 balance stored as         collateral. It is expected that this process will be executed before         the v2 system launch. There is an optional unmint fee with a value         that can be updated in a two-step, governance-controlled process.         All governable parameters are controlled by two roles: update         initiator and finalizer. There is a separate initiator role for         unmint fee update and vending machine upgrade. The initiator         proposes the change by initiating the update and the finalizer         (contract owner) may approve it by finalizing the change after the         governance delay passes.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"bridge/VendingMachine.sol": "VendingMachine"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"GovernanceUtils.sol": {
+			"keccak256": "0x25c48e8ec0d84865e6297d94c80e772df8e1208eec5dc9e01a1936542755f14e",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://7d44934baae2b409669c20c04cf4e106c4806cb74d4cacd47b13e0aedc4bfc99",
+				"dweb:/ipfs/Qmere39849aKznSfUV36P4pMgvGHnEQYWixGPmQsjXy7Cf"
+			]
+		},
+		"access/Ownable.sol": {
+			"keccak256": "0xe4933385dc46c5963634332d92a99387d653af1930cd02d76bb4ec6005f15856",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c21010d4bc3e2e24b66a6ff4d4eb6fec16b4f2432649cc03a4eb6961b06d7b0d",
+				"dweb:/ipfs/QmZ8f7t3Z8cPUkRhhioyyTfeWawpGeozLGyKK7q1tenk4e"
+			]
+		},
+		"bridge/VendingMachine.sol": {
+			"keccak256": "0x207257b4453593460663e8feaec44bd3955494813c6ba87cc54c15de50014383",
+			"license": "GPL-3.0-only",
+			"urls": [
+				"bzz-raw://39549281acd0fdb9c299e45ee0d92638e545831769709bfcd42087b3aad40bf0",
+				"dweb:/ipfs/QmVTrNu579XZjtKVxHKeyXxtseTs5gYnaEGkoqEqJSrwrM"
+			]
+		},
+		"interfaces/IERC1363.sol": {
+			"keccak256": "0x3de55e288c26d15d352cea53a57643194505fe7cdf31554befc8f970fba88a94",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://dc4ee94f5667f76bdf355f5b820313748e25eb91e66ca4f600f86baee92c55f0",
+				"dweb:/ipfs/QmUYGuj2TfkEeKWjN3RZAhtwVzfM9CNVFLdtFNqvproaKX"
+			]
+		},
+		"interfaces/IERC165.sol": {
+			"keccak256": "0xa5208f143e471360ed6ce3280ef087b1b743fcee3d0ea84ad651467cab3f5697",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e11b613c3f2729897ef8ac95b63e5c6e85013a71e3a3e9c856bd871b199a9279",
+				"dweb:/ipfs/QmaDySPZ74Br8vnvN1pEekuiiaeSpoaSJMppENWiRmVjfc"
+			]
+		},
+		"interfaces/IERC20.sol": {
+			"keccak256": "0xa5e6e4c80fec3b92f83ee1b5c11992b8dc6bf3edfbafa34d2dbcb2f3889cfa58",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c536652e3af274adf6d234ff5e54c446dab425c39752a267347c61e77c6a2309",
+				"dweb:/ipfs/QmXGgdi6oVVzDnYoHT2oM9uWYUVuME7vH7j71AFiB47aHr"
+			]
+		},
+		"token/DBTC.sol": {
+			"keccak256": "0xaae4252680f0092cf5c7669c97662bcc0a74ba48e2ca39e263f1dfda9fae63a3",
+			"license": "GPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://65071ec4b8e50289df1155a442dbb97761eb5b4742998947c856e165ab546229",
+				"dweb:/ipfs/QmfWA2ZKKbmYKntTZjiQg8V5JRATQ3ggt9FB3Pz4mDi53H"
+			]
+		},
+		"token/ERC20/ERC20WithPermit.sol": {
+			"keccak256": "0x08ae6fcedf181d071545a96b3b97c0d535664db02962289eea3e3f5bf0815bbd",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://a71b81d5b7d1b9b1f794226cceec0e65c60cc80ef139cd8c6922af4ccd5ac966",
+				"dweb:/ipfs/QmcJCXkBn7AFPczciCkirX98KpaPgUViE81amMDZ7DMh6h"
+			]
+		},
+		"token/ERC20/IApproveAndCall.sol": {
+			"keccak256": "0x9e9a4b52035cee0fc516062a9e442bfb5501c7202b5829b7d72a028211a03a63",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://88299ccba0b8fb234df4a35e4e04ae67aeadee123ccc5b9b13df603bd9082c84",
+				"dweb:/ipfs/Qman55qZJVRpaHdYBdyPVYj3Rg3qhrfRHSFDRpdwXdY2vr"
+			]
+		},
+		"token/ERC20/IERC20.sol": {
+			"keccak256": "0x61b6e6b3fe71f0a9c1435126df2bf347b1c678ea407cb7f6d84d7fb24fc8a586",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://cc26546a7d388cc150e5b1dc2d3742b89223a036a5375bd53c0ac8aa00e49ecc",
+				"dweb:/ipfs/QmVM5nJmB1JUP3JjyTi6JkpGWf513jCr7GXHkPkMRkpfn6"
+			]
+		},
+		"token/ERC20/IERC20Upgradeable.sol": {
+			"keccak256": "0x6b3b2960f07d44eab987e0539d840dab3de19cb3e0f79ff9b4aede3fb20caa60",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7f0db8f3d411a9aa4639a9d4dd7340cc64ac801e5a3e5fdf18c5ff1dce2279ab",
+				"dweb:/ipfs/Qmf2ubJXTBNeLd194QmQ7JJvCJfvCZzFNAe8gE8wkYBwgc"
+			]
+		},
+		"token/ERC20/IERC20WithPermit.sol": {
+			"keccak256": "0x645f90e850206b1e221b0346ed55daf18cfcaf4244e57e3d0d3b84de2455abdd",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c50cc76ed9d97310b47f7e6836c956ebc76b93f5249e1de7bc95d5e06382a43c",
+				"dweb:/ipfs/QmWPk8isXL3Gme3aEdxbbNxssTYpiNtiT3kujsyD38UtL6"
+			]
+		},
+		"token/ERC20/extensions/IERC20Metadata.sol": {
+			"keccak256": "0x6dd36a681c37c6c28b5b66db5277af0817f4e4e11fc8da3679b77561375e2ffc",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b2ad10ce1013e6d4ebda4362f28497e3357930cca3a951055bca01e902dc129d",
+				"dweb:/ipfs/QmQFg6J5BFvg6C5zP3zZZQqVSgB4nxwUeceMsL2vPHX5Kc"
+			]
+		},
+		"token/ERC20/extensions/IERC20PermitUpgradeable.sol": {
+			"keccak256": "0x9173fb1644e5095f6273acfec0418f6247c5af983d8bde3a58c722dfc66809a3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c00ab0377a7e5b1f6ebaad14959f675d8ebfa0b6c1aff343dc2bc1c76a65dbc1",
+				"dweb:/ipfs/QmYBesp1SB7rRuCVpRi2qx72o5XYPrC35rwN2GtXDEy9xd"
+			]
+		},
+		"token/ERC20/utils/SafeERC20.sol": {
+			"keccak256": "0xea9dea71b9dac1013c187fd3d52702725e6d4ae63a4898dbf8d39858d0228119",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e360d303c6c40cde2d0d73bf645f81d566c12efde94ba6bb4fd4f1d6ffa6e742",
+				"dweb:/ipfs/QmcMa6b4tAH9m2bpmk5mrrL2G461RNYk6HfSYBX24mQGYV"
+			]
+		},
+		"token/ERC20/utils/SafeERC20Upgradeable.sol": {
+			"keccak256": "0x67803b478f21b95f7f16194682891739a7bfd9fd8d93cc0d7ab69585d9d2c029",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0ca38c8b879a5c5c60ddc85abc7ec39a65f0f70c940fc624421e5bae52d011d7",
+				"dweb:/ipfs/Qmc7Eyts653yMVctct2FGFZ4TGfsTzLQtAn3k7Q74fTGGU"
+			]
+		},
+		"token/ERC721/IERC721Upgradeable.sol": {
+			"keccak256": "0x007d972cc962fb308ebf4502cd138bdd131548d0606df450ffc8831fe3dedf6d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b796fdec77d124bfe08e34642599c0182523579e135decd07eaafd127f55e992",
+				"dweb:/ipfs/QmPeNCvnLoUFbKjZY4ZtQE7XYRCzR73nAQSn3erYAEGuUS"
+			]
+		},
+		"token/IReceiveApproval.sol": {
+			"keccak256": "0x432759a04feb83d1b293e8040de7edd52aa5827db9bc54179203b03d1c5f4c96",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1a8a06296166140e26f24bfa4fc8c22e80fc092f66da007da2d52728a70a45fc",
+				"dweb:/ipfs/QmR12KfRp2vNd3pfgC9nbf1fzdivStic3Zzi23bGkos9xk"
+			]
+		},
+		"utils/AddressUpgradeable.sol": {
+			"keccak256": "0xca6075c066d8541c7a862e6dbeaa9243bb9fafc444f42d0f9a3f14583e26208f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ee4b3fb9987745b03f883f175f3c9578cb4415e9e30e0643f840768e7f7e6c58",
+				"dweb:/ipfs/QmVRi2tFZ75YmwYP5KQMyerGo8GCXAZSRQP7NZTgHhv7kj"
+			]
+		},
+		"utils/Context.sol": {
+			"keccak256": "0x5aaa249b8d9fab3c38526c043868d8527a1094a2de8a118300dbea6712a940fa",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b1b10ca5496d2ee094c9efc3939be6d7a43238b92875eb375dca554c4f0643c3",
+				"dweb:/ipfs/QmebspA7N9rx5ht3m25X2pW7sT474fcWeEuYagger9XKtd"
+			]
+		},
+		"utils/introspection/IERC165.sol": {
+			"keccak256": "0xdc619a4d163a794dbbe2ba4da3f09a8e2aa2be5a2fdae3dafd58ad65ec7c5370",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2ad2ff4c087be4390d93c0531304e8b61f094f0204964ba11b8c83728f7def23",
+				"dweb:/ipfs/QmSEoafaovZjufyc4h1iELNoBj3jC8nbaXmhzY5iiBQKRC"
+			]
+		},
+		"utils/introspection/IERC165Upgradeable.sol": {
+			"keccak256": "0xa3a86fd8399ff01763901b64ed4603d979787747d7b83f70d6d3c7d4f6b79214",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://46c8a582b7c414ed987dfc73de91899493cd62be3a4087b09194cfdc1bbd6bf8",
+				"dweb:/ipfs/QmTpZgF3997huy7avP5EyowdwoSUj9FbHESH16wAtAvpkw"
+			]
+		}
+	},
+	"version": 1
+}

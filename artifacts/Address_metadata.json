@@ -1,0 +1,81 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "target",
+						"type": "address"
+					}
+				],
+				"name": "AddressEmptyCode",
+				"type": "error"
+			}
+		],
+		"devdoc": {
+			"details": "Collection of functions related to the address type",
+			"errors": {
+				"AddressEmptyCode(address)": [
+					{
+						"details": "There's no code at `target` (it is not a contract)."
+					}
+				]
+			},
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"utils/Address.sol": "Address"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"utils/Address.sol": {
+			"keccak256": "0x67dbb58d5bf503d009903925a585bd80498492ea8c38a1bbd2bae6c920d73dec",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://61345f19688b3e1073132ecc0d3f332b6152d13627a00ba81719a6ae4fd5dd4a",
+				"dweb:/ipfs/QmUapaitNZfg9P6U5jWuD5EDLZJVYFihYrqUQVHVPty3Dv"
+			]
+		},
+		"utils/Errors.sol": {
+			"keccak256": "0x28cf57db08ba94cf37b547bcff2f75a9c7bba5abd42c8ecb432ab932e95d1bbf",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c8d4d4236f4d891e8adb8fdf1d417840eb17a4f13483bd48029240ef8edb2094",
+				"dweb:/ipfs/QmQvfKDpJ8YH3YE3r5DjgJKKGdFVV588aCfTknk2EWAEDV"
+			]
+		},
+		"utils/LowLevelCall.sol": {
+			"keccak256": "0x1fa0262db3f0a435319ece607defb94a576ee89cc3888c5e2bae85f6349fe691",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1daf7673129953558b7c372caec30bfe94ac443eeb254ba305b99734d86f7f15",
+				"dweb:/ipfs/QmVujwbgYSpJGTortapUauARp1FgLcsAK9f4rtNrvB5rWs"
+			]
+		}
+	},
+	"version": 1
+}
